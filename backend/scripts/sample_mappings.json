@@ -1,0 +1,74 @@
+{
+  "_comment": "Mapping of canonical entities to the SAMPLE tables. When a team gives you a real table, change table_name / column_map here or (easier) in the UI Data Hub. canonical_field: source_column",
+  "demand_orders": {
+    "table_name": "fact_production_order",
+    "column_map": {"order_id": "production_order_id", "product_id": "product_id", "quantity": "order_qty",
+                   "due_date": "due_date", "priority": "priority", "plant_id": "plant_id",
+                   "release_date": "planned_start", "status": "order_status", "customer_id": "customer_order_id"}
+  },
+  "products": {
+    "table_name": "dim_product",
+    "column_map": {"product_id": "product_id", "product_name": "product_name", "product_family": "product_family",
+                   "cycle_time_sec": "standard_cycle_sec", "unit_cost": "standard_unit_cost_inr"}
+  },
+  "lines": {
+    "table_name": "dim_production_line",
+    "column_map": {"line_id": "line_id", "plant_id": "plant_id", "stage": "area", "capacity_per_hour": "nominal_capacity_per_hour"}
+  },
+  "routing": {
+    "table_name": "dim_product_routing",
+    "column_map": {"product_id": "product_id", "operation_seq": "operation_seq", "station_id": "station_id",
+                   "cycle_time_sec": "standard_cycle_sec", "setup_min": "setup_min"}
+  },
+  "stations": {
+    "table_name": "dim_station",
+    "column_map": {"station_id": "station_id", "stage": "process_area", "station_name": "station_name"}
+  },
+  "bom": {
+    "table_name": "fact_bom_component",
+    "column_map": {"product_id": "product_id", "material_id": "material_id", "qty_per": "component_qty", "scrap_factor": "scrap_factor"}
+  },
+  "inventory": {
+    "table_name": "fact_inventory_daily_snapshot",
+    "column_map": {"material_id": "material_id", "on_hand_qty": "on_hand_qty", "allocated_qty": "allocated_qty",
+                   "blocked_qty": "blocked_qty", "hold_qty": "quality_hold_qty", "plant_id": "plant_id", "snapshot_date": "snapshot_date"}
+  },
+  "material_supply": {
+    "table_name": "fact_purchase_order_receipt",
+    "column_map": {"material_id": "material_id", "quantity": "ordered_qty", "expected_date": "promised_date",
+                   "received_qty": "received_qty", "plant_id": "plant_id", "status": "po_status", "po_id": "po_id"}
+  },
+  "shift_calendar": {
+    "table_name": "dim_shift_calendar",
+    "column_map": {"date": "calendar_date", "shift_id": "shift_id", "shift_start": "shift_start", "shift_end": "shift_end",
+                   "planned_minutes": "planned_minutes", "break_minutes": "break_minutes", "is_working_day": "is_working_day"}
+  },
+  "production_actuals": {
+    "table_name": "fact_hourly_production",
+    "column_map": {"date": "event_date", "timestamp": "event_ts", "line_id": "line_id", "shift_id": "shift_id",
+                   "plant_id": "plant_id", "product_id": "product_id", "order_id": "production_order_id",
+                   "target_qty": "target_qty", "actual_qty": "actual_qty", "good_qty": "good_qty", "reject_qty": "reject_qty",
+                   "rework_qty": "rework_qty", "downtime_min": "downtime_min", "downtime_reason": "downtime_reason"}
+  },
+  "downtime_events": {
+    "table_name": "fact_downtime_event",
+    "column_map": {"event_id": "downtime_id", "machine_id": "machine_id", "plant_id": "plant_id", "line_id": "line_id",
+                   "start_ts": "start_ts", "duration_min": "duration_min", "reason": "reason_code", "status": "closure_status",
+                   "impact_units": "impact_units"}
+  },
+  "machine_telemetry": {
+    "table_name": "fact_machine_telemetry_hourly",
+    "column_map": {"timestamp": "timestamp", "machine_id": "machine_id", "line_id": "line_id", "temperature": "temperature_c",
+                   "vibration": "vibration_mm_s", "current": "motor_current_a", "pressure": "pressure_bar",
+                   "state": "machine_state", "alarm_code": "alarm_code", "is_anomaly": "is_anomaly"}
+  },
+  "machines": {
+    "table_name": "dim_machine",
+    "column_map": {"machine_id": "machine_id", "machine_name": "machine_name", "line_id": "line_id", "criticality": "criticality"}
+  },
+  "quality_inspections": {
+    "table_name": "fact_quality_inspection",
+    "column_map": {"inspection_ts": "inspection_ts", "result": "result", "line_id": "line_id", "product_id": "product_id",
+                   "defect_code": "defect_code", "order_id": "production_order_id"}
+  }
+}
